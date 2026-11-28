@@ -5,7 +5,7 @@ Makes **Vox-style vertical (1080x1920) Thai talking-head explainer clips** with 
 ## Quick start (3 steps)
 1. Have Claude Code (on Windows it needs Git for Windows).
 2. In Claude Code run, one after the other:
-   `/plugin marketplace add <github-owner>/<repo>` then `/plugin install ishmael-style-A@ishmael-style-A-marketplace`
+   `/plugin marketplace add rit0959306848/ishmael-style-A` then `/plugin install ishmael-style-A@ishmael-style-A-marketplace`
 3. Tell Claude: **"set up ishmael-style-A"**. Claude asks for your four folders and where to save the settings file, runs the machine check, and, with your OK, runs the installer: it installs missing programs (Python, Node.js, ffmpeg via winget / brew / apt), the Python packages, the Thai ASR model (700 MB) and the RVM matting model (15 MB, hash-checked). If it had to install programs, close and reopen Claude Code and say "continue the setup". Then say "make a clip from <your video>".
 
 Tested on Windows 11 only; the macOS/Linux branches of the installer are written but untested.
@@ -25,7 +25,7 @@ Tested on Windows 11 only. Other versions may work but were not tried. `scripts/
 
 ## Install (auto-updates through the plugin marketplace)
 ```
-/plugin marketplace add <github-owner>/<repo>
+/plugin marketplace add rit0959306848/ishmael-style-A
 /plugin install ishmael-style-A@ishmael-style-A-marketplace
 ```
 Updates reach users only when `version` in `.claude-plugin/plugin.json` is raised (maintainer: bump it on every release). Manual install without updates: copy `skills/ishmael-style-A` into `~/.claude/skills/`.
