@@ -1,0 +1,52 @@
+# ishmael-style-A (Claude Code plugin)
+
+Makes **Vox-style vertical (1080x1920) Thai talking-head explainer clips** with HyperFrames: keyed speaker at the bottom, three full-screen speaker windows, red kinetic keywords, word-timed captions that dodge the face, click SFX, voice clean-up, RVM matting, title card. Skill name: `ishmael-style-A`. สกิลทำคลิปแนวตั้งสไตล์ Vox ภาษาไทย (ผู้พูดแยกฉาก, คำแดง, คำบรรยายตามเวลาพูด)
+
+## Quick start (3 steps)
+1. Have Claude Code (on Windows it needs Git for Windows).
+2. In Claude Code run, one after the other:
+   `/plugin marketplace add <github-owner>/<repo>` then `/plugin install ishmael-style-A@ishmael-style-A-marketplace`
+3. Tell Claude: **"set up ishmael-style-A"**. Claude asks for your four folders and where to save the settings file, runs the machine check, and, with your OK, runs the installer: it installs missing programs (Python, Node.js, ffmpeg via winget / brew / apt), the Python packages, the Thai ASR model (700 MB) and the RVM matting model (15 MB, hash-checked). If it had to install programs, close and reopen Claude Code and say "continue the setup". Then say "make a clip from <your video>".
+
+Tested on Windows 11 only; the macOS/Linux branches of the installer are written but untested.
+
+**Windows shortcut:** instead of letting Claude do the programs, run `powershell -ExecutionPolicy Bypass -File setup-windows.ps1` once (it asks first; `-DryRun` only shows the plan). It installs Git, Python, Node.js, ffmpeg if missing and then the packages and both models.
+
+## Requirements (the installer can do all of this for you)
+| Needs | Tested with | Windows | macOS | Linux |
+|---|---|---|---|---|
+| Python 3 + numpy, onnxruntime, pillow | Python 3.12.10, numpy 2.5.3, onnxruntime 1.32.0, pillow 12.3.0 | `winget install -e --id Python.Python.3.12` | `brew install python` | `sudo apt install python3 python-is-python3 python3-pip` |
+| Node.js (with npm / npx) | Node 24.19.0, npm 11.17.0 | `winget install -e --id OpenJS.NodeJS.LTS` | `brew install node` | `sudo apt install nodejs npm` |
+| ffmpeg + ffprobe | ffmpeg 9.0.2 (gyan.dev full build) | `winget install -e --id Gyan.FFmpeg` | `brew install ffmpeg` | `sudo apt install ffmpeg` |
+| HyperFrames | 0.9.102 | downloads itself on first `npx hyperframes` | same | same |
+| Git (Windows only, needed by Claude Code) | Git 2.55 for Windows | `winget install -e --id Git.Git` | - | - |
+
+Tested on Windows 11 only. Other versions may work but were not tried. `scripts/doctor.sh` prints the matching command for anything missing; `scripts/install_deps.sh` runs them for you after asking.
+
+## Install (auto-updates through the plugin marketplace)
+```
+/plugin marketplace add <github-owner>/<repo>
+/plugin install ishmael-style-A@ishmael-style-A-marketplace
+```
+Updates reach users only when `version` in `.claude-plugin/plugin.json` is raised (maintainer: bump it on every release). Manual install without updates: copy `skills/ishmael-style-A` into `~/.claude/skills/`.
+
+## First run: settings and dependencies (nothing is hard-coded)
+1. On first use Claude asks you for four folders and **where to save the settings file** (suggested `~/.ishmael-style-A.env`), then writes it there. You can also copy `skills/ishmael-style-A/ishmael-style-A.env.example` yourself or set environment variables: `ISHMAEL_WORK` (project folders), `ISHMAEL_RAW` (raw videos), `ISHMAEL_PICTURES` (the **Pictures** folder with the illustration images `cNNsXX_*.png`), `ISHMAEL_ASR` (Thai ASR model folder).
+2. `bash skills/ishmael-style-A/scripts/doctor.sh` lists what is missing.
+3. `bash skills/ishmael-style-A/scripts/install_deps.sh` installs the Python packages and downloads the Thai ASR model (about 700 MB) and the RVM model (15 MB, hash-checked) after asking you. `--dry-run` only shows the plan.
+
+## Your consultation number
+The end-card image `skills/ishmael-style-A/assets/scaffold/phone1.png` is a placeholder (`0XX-XXX-XXXX`). Make your own 516x120 transparent PNG with your number and save it as `phone1.png` inside your work folder (`ISHMAEL_WORK`); the scripts use that one first.
+
+## What the plugin does NOT contain (and why you do not need to bundle it)
+HyperFrames (downloads itself on first use). Python 3, Node.js, ffmpeg, the Thai ASR model (700 MB) and the RVM model (15 MB) are fetched by `install_deps.sh`, and any image generator for the illustrations (any local or online image generator: put the images in your Pictures folder). Bundling them would make the plugin huge and mix in other licences; the scripts above install them on demand instead.
+
+## Included files and licences
+- This package: MIT (`LICENSE`). Third-party details: `THIRD-PARTY-NOTICES.md`.
+- `assets/scaffold/fonts/IBMPlexSansThai-Bold.ttf` - IBM Plex Sans Thai (SIL OFL, text next to the font).
+- `assets/click-source.wav`, `grain.png`, `phone1.png` - the author's own assets (MIT with the rest).
+- The RVM matting model (GPL-3.0 upstream) is **not** bundled: `install_deps.sh` downloads it into `ISHMAEL_MODELS` (default `~/.ishmael-style-A/models`, outside the plugin so updates never delete it) and verifies its SHA-256.
+
+## Notes
+- `SKILL.md` contains the author's own working rules and an optional persona bullet ("Ishmael"); other users may delete that bullet. Image content rules (no women, men fully clothed, no nudity, no depiction of the Prophet) are the author's house rules for his channel; change them for your own use.
+- Only still frames and files were checked during development; audio and motion were not auditioned by the author's assistant.

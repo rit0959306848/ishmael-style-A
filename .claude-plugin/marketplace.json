@@ -1,0 +1,11 @@
+{
+  "name": "ishmael-style-A-marketplace",
+  "owner": { "name": "ishmael-style-A" },
+  "plugins": [
+    {
+      "name": "ishmael-style-A",
+      "source": "./",
+      "description": "Vox-style vertical Thai talking-head explainer clips (skill: ishmael-style-A)."
+    }
+  ]
+}
