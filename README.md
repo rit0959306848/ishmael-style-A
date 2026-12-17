@@ -39,7 +39,7 @@ Updates reach users only when `version` in `.claude-plugin/plugin.json` is raise
 The skill writes 15 prompts from the narration and `scripts/gen_stills.py` renders them at 320x576 (4 steps, no upscaling, so they look soft when zoomed). On the author's CPU-only PC (AMD Ryzen 5 7430U, 16 GB RAM) this takes about 2-3 minutes per image, about 35 minutes per clip. To use a ComfyUI you already have, set `ISHMAEL_COMFY`, `ISHMAEL_COMFY_PY` and `ISHMAEL_SD_DIR` in your settings file. The models have their own use restrictions (see `THIRD-PARTY-NOTICES.md`); you are responsible for how you use the pictures.
 
 ## Your consultation number
-The end-card image `skills/ishmael-style-A/assets/scaffold/phone1.png` is a placeholder (`0XX-XXX-XXXX`). Make your own 516x120 transparent PNG with your number and save it as `phone1.png` inside your work folder (`ISHMAEL_WORK`); the scripts use that one first.
+Before your first clip Claude **asks which phone number to show**, makes `phone1.png` (516x120, transparent) with `scripts/make_phone.py` and saves it in your work folder (`ISHMAEL_WORK`). Later clips reuse it; ask Claude to change it at any time. The shipped `0XX-XXX-XXXX` image is only a placeholder.
 
 ## What the plugin does NOT contain (and why you do not need to bundle it)
 HyperFrames (downloads itself on first use). Python 3, Node.js, ffmpeg, the Thai ASR model (700 MB) and the RVM model (15 MB), ComfyUI and the image models are fetched by `install_deps.sh`. Bundling them would make the plugin huge and mix in other licences; the scripts above install them on demand instead.
