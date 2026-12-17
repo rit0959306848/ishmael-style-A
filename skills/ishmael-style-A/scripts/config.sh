@@ -9,3 +9,6 @@ export ISHMAEL_RAW="${ISHMAEL_RAW:-$ISHMAEL_WORK/raw}"              # raw camera
 export ISHMAEL_PICTURES="${ISHMAEL_PICTURES:-$ISHMAEL_WORK/Pictures}"   # the Pictures folder: generated illustration images named cNNsXX_*.png (any image generator's output)
 export ISHMAEL_ASR="${ISHMAEL_ASR:-$HOME/asr/sherpa-onnx-zipformer-thai-2024-06-20}"   # Thai zipformer ASR model folder
 export ISHMAEL_MODELS="${ISHMAEL_MODELS:-$HOME/.ishmael-style-A/models}"   # downloaded models (RVM); outside the plugin folder so plugin updates never delete them
+# Optional local still generator (scripts/gen_stills.py); exported only when you set them, otherwise the script has defaults
+for v in ISHMAEL_COMFY ISHMAEL_COMFY_PY ISHMAEL_COMFY_URL ISHMAEL_SD_CKPT ISHMAEL_SD_LORA ISHMAEL_SD_VAE; do [ -n "${!v:-}" ] && export "$v"; done
+true
