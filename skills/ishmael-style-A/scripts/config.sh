@@ -9,6 +9,12 @@ export ISHMAEL_RAW="${ISHMAEL_RAW:-$ISHMAEL_WORK/raw}"              # raw camera
 export ISHMAEL_PICTURES="${ISHMAEL_PICTURES:-$ISHMAEL_WORK/Pictures}"   # the Pictures folder: generated illustration images named cNNsXX_*.png (any image generator's output)
 export ISHMAEL_ASR="${ISHMAEL_ASR:-$HOME/asr/sherpa-onnx-zipformer-thai-2024-06-20}"   # Thai zipformer ASR model folder
 export ISHMAEL_MODELS="${ISHMAEL_MODELS:-$HOME/.ishmael-style-A/models}"   # downloaded models (RVM); outside the plugin folder so plugin updates never delete them
-# Optional local still generator (scripts/gen_stills.py); exported only when you set them, otherwise the script has defaults
-for v in ISHMAEL_COMFY ISHMAEL_COMFY_PY ISHMAEL_COMFY_URL ISHMAEL_SD_CKPT ISHMAEL_SD_LORA ISHMAEL_SD_VAE; do [ -n "${!v:-}" ] && export "$v"; done
+# Local still generator (scripts/gen_stills.py). install_deps.sh installs ComfyUI and the models into these places.
+export ISHMAEL_COMFY="${ISHMAEL_COMFY:-$HOME/.ishmael-style-A/ComfyUI}"       # ComfyUI program folder
+if [ -z "${ISHMAEL_COMFY_PY:-}" ]; then
+  case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) ISHMAEL_COMFY_PY="$HOME/.ishmael-style-A/comfy-venv/Scripts/python.exe";; *) ISHMAEL_COMFY_PY="$HOME/.ishmael-style-A/comfy-venv/bin/python";; esac
+fi
+export ISHMAEL_COMFY_PY
+export ISHMAEL_SD_DIR="${ISHMAEL_SD_DIR:-$ISHMAEL_COMFY/models}"             # holds checkpoints/ loras/ vae/
+for v in ISHMAEL_COMFY_URL ISHMAEL_SD_CKPT ISHMAEL_SD_LORA ISHMAEL_SD_VAE; do [ -n "${!v:-}" ] && export "$v"; done
 true

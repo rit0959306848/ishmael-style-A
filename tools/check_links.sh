@@ -2,7 +2,7 @@
 # check_links.sh [--hash]  - maintainer tool: checks that every download link used by install_deps.sh still answers.
 # --hash also downloads the RVM model and compares its SHA-256 with the one pinned in install_deps.sh.
 R="$(cd "$(dirname "$0")/.." && pwd)"; S="$R/skills/ishmael-style-A/scripts/install_deps.sh"; bad=0
-for u in $(grep -ho 'https://[^" ]*\.\(onnx\|tar\.bz2\)' "$S" | sort -u); do
+for u in $(grep -ho 'https://[^" ]*\.\(onnx\|tar\.bz2\|safetensors\)' "$S" | sort -u); do
   code=$(curl -sIL --max-time 40 -o /dev/null -w "%{http_code}" "$u"); [ "$code" = 200 ] && echo "  ok    $code $u" || { echo "  BROKEN $code $u"; bad=1; }
 done
 if [ "$1" = "--hash" ]; then

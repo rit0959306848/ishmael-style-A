@@ -1,16 +1,16 @@
 # ishmael-style-A (Claude Code plugin)
 
-Makes **Vox-style vertical (1080x1920) Thai talking-head explainer clips** with HyperFrames: keyed speaker at the bottom, three full-screen speaker windows, red kinetic keywords, word-timed captions that dodge the face, click SFX, voice clean-up, RVM matting, title card. Skill name: `ishmael-style-A`. สกิลทำคลิปแนวตั้งสไตล์ Vox ภาษาไทย (ผู้พูดแยกฉาก, คำแดง, คำบรรยายตามเวลาพูด)
+Makes **Vox-style vertical (1080x1920) Thai talking-head explainer clips** with HyperFrames: keyed speaker at the bottom, three full-screen speaker windows, red kinetic keywords, word-timed captions that dodge the face, click SFX, voice clean-up, RVM matting, title card, and **local generation of the illustration stills** (ComfyUI, CPU). Skill name: `ishmael-style-A`. สกิลทำคลิปแนวตั้งสไตล์ Vox ภาษาไทย (ผู้พูดแยกฉาก, คำแดง, คำบรรยายตามเวลาพูด)
 
 ## Quick start (3 steps)
 1. Have Claude Code (on Windows it needs Git for Windows).
 2. In Claude Code run, one after the other:
    `/plugin marketplace add rit0959306848/ishmael-style-A` then `/plugin install ishmael-style-A@ishmael-style-A-marketplace`
-3. Tell Claude: **"set up ishmael-style-A"**. Claude asks for your four folders and where to save the settings file, runs the machine check, and, with your OK, runs the installer: it installs missing programs (Python, Node.js, ffmpeg via winget / brew / apt), the Python packages, the Thai ASR model (700 MB) and the RVM matting model (15 MB, hash-checked). If it had to install programs, close and reopen Claude Code and say "continue the setup". Then say "make a clip from <your video>".
+3. Tell Claude: **"set up ishmael-style-A"**. Claude asks for your four folders and where to save the settings file, runs the machine check, and, with your OK, runs the installer: it installs missing programs (Python, Node.js, ffmpeg via winget / brew / apt), the Python packages, the Thai ASR model (700 MB), the RVM matting model (15 MB), ComfyUI with CPU PyTorch and the three image models (about 4.7 GB), all models hash-checked. Allow about 15 GB of free disk space. If it had to install programs, close and reopen Claude Code and say "continue the setup". Then say "make a clip from <your video>".
 
 Tested on Windows 11 only; the macOS/Linux branches of the installer are written but untested.
 
-**Windows shortcut:** instead of letting Claude do the programs, run `powershell -ExecutionPolicy Bypass -File setup-windows.ps1` once (it asks first; `-DryRun` only shows the plan). It installs Git, Python, Node.js, ffmpeg if missing and then the packages and both models.
+**Windows shortcut:** instead of letting Claude do the programs, run `powershell -ExecutionPolicy Bypass -File setup-windows.ps1` once (it asks first; `-DryRun` only shows the plan). It installs Git, Python, Node.js, ffmpeg if missing and then the packages, ComfyUI and all models.
 
 ## Requirements (the installer can do all of this for you)
 | Needs | Tested with | Windows | macOS | Linux |
@@ -33,13 +33,16 @@ Updates reach users only when `version` in `.claude-plugin/plugin.json` is raise
 ## First run: settings and dependencies (nothing is hard-coded)
 1. On first use Claude asks you for four folders and **where to save the settings file** (suggested `~/.ishmael-style-A.env`), then writes it there. You can also copy `skills/ishmael-style-A/ishmael-style-A.env.example` yourself or set environment variables: `ISHMAEL_WORK` (project folders), `ISHMAEL_RAW` (raw videos), `ISHMAEL_PICTURES` (the **Pictures** folder with the illustration images `cNNsXX_*.png`), `ISHMAEL_ASR` (Thai ASR model folder).
 2. `bash skills/ishmael-style-A/scripts/doctor.sh` lists what is missing.
-3. `bash skills/ishmael-style-A/scripts/install_deps.sh` installs the Python packages and downloads the Thai ASR model (about 700 MB) and the RVM model (15 MB, hash-checked) after asking you. `--dry-run` only shows the plan.
+3. `bash skills/ishmael-style-A/scripts/install_deps.sh` installs the Python packages and downloads the Thai ASR model, the RVM model, ComfyUI and the image models after asking you. `--dry-run` only shows the plan.
+
+## Illustration stills (generated on your PC)
+The skill writes 15 prompts from the narration and `scripts/gen_stills.py` renders them at 320x576 (4 steps, no upscaling, so they look soft when zoomed). On the author's CPU-only PC (AMD Ryzen 5 7430U, 16 GB RAM) this takes about 2-3 minutes per image, about 35 minutes per clip. To use a ComfyUI you already have, set `ISHMAEL_COMFY`, `ISHMAEL_COMFY_PY` and `ISHMAEL_SD_DIR` in your settings file. The models have their own use restrictions (see `THIRD-PARTY-NOTICES.md`); you are responsible for how you use the pictures.
 
 ## Your consultation number
 The end-card image `skills/ishmael-style-A/assets/scaffold/phone1.png` is a placeholder (`0XX-XXX-XXXX`). Make your own 516x120 transparent PNG with your number and save it as `phone1.png` inside your work folder (`ISHMAEL_WORK`); the scripts use that one first.
 
 ## What the plugin does NOT contain (and why you do not need to bundle it)
-HyperFrames (downloads itself on first use). Python 3, Node.js, ffmpeg, the Thai ASR model (700 MB) and the RVM model (15 MB) are fetched by `install_deps.sh`, and any image generator for the illustrations (any local or online image generator: put the images in your Pictures folder). Bundling them would make the plugin huge and mix in other licences; the scripts above install them on demand instead.
+HyperFrames (downloads itself on first use). Python 3, Node.js, ffmpeg, the Thai ASR model (700 MB) and the RVM model (15 MB), ComfyUI and the image models are fetched by `install_deps.sh`. Bundling them would make the plugin huge and mix in other licences; the scripts above install them on demand instead.
 
 ## Included files and licences
 - This package: MIT (`LICENSE`). Third-party details: `THIRD-PARTY-NOTICES.md`.

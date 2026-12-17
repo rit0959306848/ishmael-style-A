@@ -17,6 +17,12 @@ echo "Files:"
 [ -f "$ISHMAEL_ASR/tokens.txt" ] && ok "Thai ASR model" || miss "Thai ASR model at $ISHMAEL_ASR" "download sherpa-onnx-zipformer-thai-2024-06-20 (k2-fsa/sherpa-onnx releases) and set ISHMAEL_ASR"
 [ -f "$ISHMAEL_MODELS/rvm_mobilenetv3_fp32.onnx" ] && ok "RVM matting model" || miss "RVM matting model in $ISHMAEL_MODELS" "bash install_deps.sh (downloads it and checks its hash)"
 [ -f "$ISHMAEL_SK/assets/click-source.wav" ] && ok "click sound" || miss "click sound" "reinstall the plugin"
+echo "Still generator:"
+[ -f "$ISHMAEL_COMFY/main.py" ] && ok "ComfyUI" || miss "ComfyUI at $ISHMAEL_COMFY" "bash install_deps.sh"
+"$ISHMAEL_COMFY_PY" -c "import torch" >/dev/null 2>&1 && ok "ComfyUI python + torch" || miss "ComfyUI python at $ISHMAEL_COMFY_PY" "bash install_deps.sh"
+for f in checkpoints/Realistic_Vision_V5.1.safetensors loras/lcm-lora-sdv1-5.safetensors vae/vae-ft-mse-840000-ema-pruned.safetensors; do
+  [ -f "$ISHMAEL_SD_DIR/$f" ] && ok "$f" || miss "$f in $ISHMAEL_SD_DIR" "bash install_deps.sh"
+done
 echo "Optional:"
 [ -d "$ISHMAEL_PICTURES" ] && ok "pictures folder" || echo "  note  pictures folder not found yet: $ISHMAEL_PICTURES (put or generate the cNNsXX_*.png images there)"
 echo "HyperFrames: run  npx hyperframes --help  once; the first run downloads it (needs internet)."

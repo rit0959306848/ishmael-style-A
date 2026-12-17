@@ -27,7 +27,7 @@ Write-Host 'Plan:'
 if ($need.Count -eq 0) { Write-Host '  0. Git, Python, Node.js and ffmpeg are already installed (skipped)' }
 else { foreach ($n in $need) { Write-Host ("  0. install {0} with winget ({1})" -f $n.Name, $n.Id) } }
 if ($Check) { Write-Host '  1. run skills\ishmael-style-A\scripts\doctor.sh (check only, nothing is installed)' }
-else { Write-Host '  1. run skills\ishmael-style-A\scripts\install_deps.sh (Python packages, Thai ASR model, RVM model)' }
+else { Write-Host '  1. run skills\ishmael-style-A\scripts\install_deps.sh (Python packages, Thai ASR and RVM models, ComfyUI and image models)' }
 if ($DryRun) { Write-Host '(dry run: nothing done)'; exit 0 }
 
 if (-not $Check) {

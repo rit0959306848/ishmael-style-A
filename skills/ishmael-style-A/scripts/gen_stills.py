@@ -14,8 +14,9 @@ import argparse, io, json, os, random, subprocess, sys, time, urllib.error, urll
 from PIL import Image
 
 BASE = os.environ.get("ISHMAEL_COMFY_URL", "http://127.0.0.1:8188")
-COMFY = os.environ.get("ISHMAEL_COMFY", r"C:\AI\ComfyUI")
-COMFY_PY = os.environ.get("ISHMAEL_COMFY_PY", r"C:\AI\venv\Scripts\python.exe")
+COMFY = os.environ.get("ISHMAEL_COMFY") or os.path.expanduser("~/.ishmael-style-A/ComfyUI")
+COMFY_PY = os.environ.get("ISHMAEL_COMFY_PY") or os.path.expanduser(
+    "~/.ishmael-style-A/comfy-venv/" + ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
 CKPT = os.environ.get("ISHMAEL_SD_CKPT", "Realistic_Vision_V5.1.safetensors")
 LORA = os.environ.get("ISHMAEL_SD_LORA", "lcm-lora-sdv1-5.safetensors")
 VAE = os.environ.get("ISHMAEL_SD_VAE", "vae-ft-mse-840000-ema-pruned.safetensors")
