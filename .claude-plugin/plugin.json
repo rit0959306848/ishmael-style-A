@@ -1,6 +1,6 @@
 {
   "name": "ishmael-style-A",
-  "version": "1.3.0",
+  "version": "1.71.0",
   "license": "MIT",
   "description": "Vox-style vertical (1080x1920) Thai talking-head explainer clips: keyed speaker, red kinetic keywords, word-timed captions, click SFX, voice clean-up, RVM matting. HyperFrames based.",
   "keywords": ["video", "thai", "hyperframes", "vox-style", "captions", "talking-head"]
